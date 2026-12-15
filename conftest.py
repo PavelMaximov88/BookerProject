@@ -56,3 +56,17 @@ def booking_dates_past():
         "checkin": checkin_date.strftime("%Y-%m-%d"),
         "checkout": checkout_date.strftime("%Y-%m-%d"),
     }
+
+@pytest.fixture
+def created_booking(api_client, generate_random_booking_data):
+    """Создаёт бронь через API, удаляет после теста (даже при падении assert)."""
+    data = generate_random_booking_data
+    created = api_client.create_booking(data)
+
+    yield created                                  # ← отдать тесту
+
+    # teardown — выполнится ВСЕГДА (pytest гарантирует)
+    try:
+        api_client.delete_booking(created["bookingid"])
+    except Exception:
+        pass               
