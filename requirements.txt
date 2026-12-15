@@ -1,0 +1,8 @@
+﻿allure-pytest==2.16.2
+Faker==40.69.0
+pytest==9.2.0
+pytest-mock==3.17.0
+python-dotenv==1.2.4
+requests==2.34.2
+
+allure-python-commons
